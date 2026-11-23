@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-<!--    enrollment completion mail template at clicking enrollment done button-->
+<!--    enrollment done mail template at clicking enrollment done button-->
     <record id="mail_template_enrollment_done" model="mail.template">
         <field name="name">enrollment completion email</field>
         <field name="model_id" ref="model_lms_enrollment"/>
@@ -48,7 +48,7 @@
         </field>
     </record>
 
-<!--    template of auto sending the invoice pdf when created -->
+<!--    template of sending the invoice pdf when created -->
     <record id="mail_template_lms_invoice" model="mail.template">
         <field name="name">lms invoice email</field>
         <field name="model_id" ref="account.model_account_move"/>
@@ -81,10 +81,10 @@
                         Course Name:
                         <t t-out="object.invoice_line_ids[0].name"/>
                     </li>
-<!--                    <li>-->
-<!--                        Total Amount:-->
-<!--                        <t t-out="format_amount(object.amount_total,object.currency_id"/>-->
-<!--                    </li>-->
+                    <li>
+                        Total Amount:
+                        <t t-out="format_amount(object.amount_total,object.currency_id)"/>
+                    </li>
                 </ul>
                 <p>
                     Thank You.

@@ -17,7 +17,7 @@
                 <field name="course_id"/>
                 <field name="batch_id"/>
                 <field name="state"/>
-                <field name="student_id"/>
+                <field name="student"/>
             </list>
         </field>
     </record>
@@ -51,9 +51,9 @@
                     <field name="image" widget="contact_image" class="oe_avatar"/>
                     <group>
                         <group>
-                            <field name="refference_id" context="{'flag':True}"/>
-                            <field name="student_id" placeholder="Enter a Student" />
-                            <field name="course_id" placeholder="Select the Course"/>
+                            <field name="refference_id" context="{'flag':True}" readonly="state == 'done'"/>
+                            <field name="student" placeholder="Enter a Student" />
+                            <field name="course_id" string="Course id" placeholder="Select the Course" readonly="state == 'done'"/>
                             <field name="currency_id" invisible="1"/>
                             <field name="course_fee" widget="monetary"/>
                             <field name="dob"/>
@@ -61,13 +61,14 @@
 <!--                            <field name="age"/>-->
                         </group>
                         <group>
-                            <field name="date"/>
-                            <field name="due_date"/>
-                            <field name="is_lead"/>
-                            <field name="company_id"/>
-                            <field name="batch_id" placeholder="choose the batch"/>
+                            <field name="date" readonly="state == 'done'"/>
+                            <field name="due_date" readonly="state == 'done'"/>
+                            <field name="is_lead" readonly="state == 'done'"/>
+                            <field name="company_id" readonly="state == 'done'"/>
+                            <field name="batch_id" placeholder="choose the batch" readonly="state == 'done'"/>
                             <field name="invoice_id"/>
-                            <field name="student_feedback" groups="learning_management.group_lms_user"/>
+                            <field name="is_manager" invisible="1"/>
+                            <field name="student_feedback" readonly="is_manager"/>
                         </group>
                     </group>
                     <notebook>
@@ -93,9 +94,9 @@
         <field name="model">lms.enrollment</field>
         <field name="arch" type="xml">
             <search>
-                <field name="student_id"/>
+                <field name="student"/>
                 <field name="course_id"/>
-                <filter name="for customer 1" domain="[('student_id','=','customer 1')]"/>
+                <filter name="for customer 1" domain="[('student','=','customer 1')]"/>
                 <filter name="for mern stack" domain="[('course_id','=','mern stack')]"/>
                 <filter name="group_by" context="{'group_by':'batch_id','residual_visible':'True'}"/>
                 <filter name="group_by" context="{'group_by':'course_id','residual_visible':'True'}"/>

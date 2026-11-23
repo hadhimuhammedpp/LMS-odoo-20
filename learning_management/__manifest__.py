@@ -4,7 +4,7 @@
     'summary': 'LMS by ABC Learning Academy',
     'version': '20.0.0.0.0',
     'description': "This is a Learning Management Software for ABC Learning Academy",
-    'depends': ['base', 'sale', 'mail','contacts', 'crm', 'account'],
+    'depends': ['base', 'sale', 'mail','contacts', 'crm', 'account','base_automation'],
     'sequence': 0,
     'application': True,
     'installable': True,
@@ -19,9 +19,11 @@
         'views/lms_enrollment_views.xml',
         'views/lms_batch_views.xml',
         'views/lms_courses_view.xml',
+        'wizard/batch_billing_wizard_views.xml',
         'views/lms_menus.xml',
         'data/ir_cron.xml',
         'data/mail_template.xml',
-        'views/account_move_views.xml'
+        'views/account_move_views.xml',
+        'data/server_action.xml'
     ]
 }

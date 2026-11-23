@@ -27,6 +27,14 @@ class ResPartner(models.Model):
         for record in self:
             record.enrollment_count = len(record.enrollment_ids)
 
+    def create_portal_users(self):
+        for record in self:
+            self.env["res.users"].create({
+                'name':record.name,
+                'login':record.name,
+                'partner_id':record.id
+            })
+
     def action_view_enrollments(self):
         return{
             'type': 'ir.actions.act_window',

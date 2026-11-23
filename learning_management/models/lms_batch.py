@@ -2,7 +2,6 @@
 from odoo import api, fields, models
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.orm.decorators import readonly
 
 class LmsBatch(models.Model):
     _name = 'lms.batch'
@@ -15,7 +14,6 @@ class LmsBatch(models.Model):
     capacity = fields.Integer(string='Capacity', required=True, tracking=True)
     course_id = fields.Many2one('product.product', string='Course ID', required=True, domain=[('categ_id', '=', 'Education')])
     start_date = fields.Date(string='Start Date', default=fields.Date.context_today, tracking=True)
-    end_date = fields.Date(string='End Date')
     color = fields.Integer(string='Color')
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.user.company_id)
     student_count = fields.Integer(string='Registrations', compute='compute_student_count')
@@ -27,7 +25,7 @@ class LmsBatch(models.Model):
     total_revenue=fields.Monetary(string='Total Revenue', compute='compute_total_revenue', readonly=True, currency_field='currency_id')
 
     # view students count in smart button
-    @api.depends('enrollment_ids.refference_id')
+    @api.depends('enrollment_ids')
     def compute_student_count(self):
         for record in self:
             record.student_count = len(record.enrollment_ids)
@@ -52,6 +50,7 @@ class LmsBatch(models.Model):
             scholarships = record.enrollment_ids.mapped('scholarship_ids').filtered(
                 lambda s: s.state == 'fully approved')
             record.scholarship_ids = [Command.set(scholarships.ids)]
+            print(scholarships)
 
     # function to compute the total revenue from batch (posted invoice state)
     @api.depends('enrollment_ids', 'enrollment_ids.invoice_id','enrollment_ids.invoice_id.amount_total','enrollment_ids.invoice_id.state')
@@ -80,7 +79,7 @@ class LmsBatch(models.Model):
                 raise UserError('The total capacity is Full!')
 
     # to validate course_id of both enrollment and batch are same
-    @api.constrains('course_id', 'enrollment_ids')
+    @api.constrains('course_id', 'enrollment_ids','enrollment_ids.course_id')
     def check_courses_in_batch_and_enrollments(self):
         for record in self:
             if record.enrollment_ids:
@@ -89,6 +88,21 @@ class LmsBatch(models.Model):
 
     # function of run billing button
     def run_billing_button(self):
+        self.ensure_one()
+        if not self.enrollment_ids:
+            raise UserError('There are no enrollments in this batch!')
+        return{
+            'type': 'ir.actions.act_window',
+            'name': 'Confirm Batch Billing',
+            'res_model': 'lms.batch.billing.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_batch_id':self.id}
+        }
+
+
+    def generate_uninvoiced_invoices(self):
+        self.ensure_one()
         discount_product = self.env.ref('learning_management.lms_scholarship')
         if not self.enrollment_ids:
             raise UserError('There are no enrollments in this batch')
@@ -102,13 +116,12 @@ class LmsBatch(models.Model):
             total_discount = sum(approved_scholarships.mapped('discount_amount'))
             if total_discount > course_fee:
                 raise UserError('The discount amount cannot be greater than the course fee')
-            # self.enrollment_ids.cron_generate_due_invoices()
             invoice_lines = [Command.create({
-                    'product_id': record.course_id.id,
-                    'name': record.course_id.display_name,
-                    'quantity': 1,
-                    'price_unit': course_fee
-                })]
+                'product_id': record.course_id.id,
+                'name': record.course_id.display_name,
+                'quantity': 1,
+                'price_unit': course_fee
+            })]
             if total_discount > 0:
                 invoice_lines.append(Command.create({
                     'product_id': discount_product.id,
@@ -127,11 +140,9 @@ class LmsBatch(models.Model):
             invoice.action_post()
             record.sudo().write({'invoice_id': invoice.id})
             if invoice.partner_id.email:
-                template=self.env.ref('learning_management.mail_template_lms_invoice')
+                template = self.env.ref('learning_management.mail_template_lms_invoice')
                 template.send_mail(invoice.id, force_send=True)
-                invoice.message_post(body="the invoice has been sent successfully!", message_type='tracking')
-            # record.invoice_id = invoice.id
-            # self.write({'state':'completed'})
+                # invoice.message_post(body="the invoice has been sent successfully!", message_type='tracking')
 
     # students enrolled list view in smart button
     def students_enrolled(self):

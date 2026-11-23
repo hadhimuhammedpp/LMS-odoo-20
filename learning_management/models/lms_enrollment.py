@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
+from email.policy import default
+
 from odoo import models, fields, api
 from datetime import timedelta
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError, ValidationError, AccessError
 from odoo import Command
 
 class LmsEnrollment(models.Model):
@@ -14,7 +16,7 @@ class LmsEnrollment(models.Model):
     name = fields.Char(string='Enrollment name', default=lambda self: ('New'), copy=False)
     refference_id = fields.Many2one('res.partner', string='Reference id', copy=False,
                                     domain=[('is_student', '!=', False)], tracking=True)
-    student_id = fields.Char(related='refference_id.name', string='Student ID', context={'show_address': 1})
+    student = fields.Char(related='refference_id.name', string='Student', context={'show_address': 1})
     date = fields.Date(string='Date', default=fields.Date.context_today, required=True, tracking=True)
     due_date = fields.Date(string='Due date', default=lambda self: fields.Date.today() + timedelta(days=15))
     course_fee = fields.Float(string='Course Fee', related='course_id.list_price', tracking=True)
@@ -35,7 +37,9 @@ class LmsEnrollment(models.Model):
     payment_status=fields.Selection([('not_applicable','Not Applicable'),('not_invoiced','Not Invoiced'),('invoice_draft','Invoice Draft'),
                                             ('not_paid','Unpaid'),('partial','partially paid'),('in_payment','In Payment'),('paid','Paid')],
                                            string='Payment Status', compute='compute_payment_status', tracking=True)
-    student_feedback=fields.Text(string='Students Feedback')
+    student_feedback=fields.Text()
+    is_manager=fields.Boolean(compute='compute_is_manager', string='Is Manager')
+    is_locked=fields.Boolean(string='Locked', default=False)
 
     # name sequence generation
     @api.model_create_multi
@@ -55,6 +59,18 @@ class LmsEnrollment(models.Model):
                 record.payment_status = 'invoice_draft'
             else:
                 record.payment_status = (record.invoice_id.payment_state or 'not_paid')
+
+    @api.depends_context('uid')
+    def compute_is_manager(self):
+        for record in self:
+            record.is_manager=self.env.user.has_group('learning_management.group_lms_manager')
+
+    # validating that managers cant edit student_feedback
+    def write(self, vals):
+        if 'student_feedback' in vals:
+            if self.env.user.has_group('learning_management.group_lms_manager'):
+                raise AccessError('managers are not allowed to edit students feedback')
+        return super().write(vals)
 
     # auto generating invoices due date
     @api.model
@@ -168,6 +184,8 @@ class LmsEnrollment(models.Model):
             'view_mode': 'list,form',
             'domain': [('id', 'in', self.invoice_id.ids)]
         }
+
+
 
     # @api.depends('dob', 'age')
     # def compute_age(self):

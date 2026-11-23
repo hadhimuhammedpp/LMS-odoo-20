@@ -28,7 +28,7 @@
                 <header>
                     <button name='approve_button' type="object" class="oe_highlight" invisible="state in ['pending','fully approved','confirmed','rejected']" string="Approve" groups="learning_management.group_lms_manager"/>
                     <button name="first_approve_button" type="object" invisible="state in ['pending','rejected','first approved','fully approved']" string="First Approve" groups="learning_management.group_lms_manager"/>
-                    <button name="confirm_button" type="object" invisible="state in ['rejected','first approved','fully approved','confirmed']" string="Confirm" groups="learning_management.group_lms_manager"/>
+                    <button name="confirm_button" type="object" invisible="state in ['rejected','first approved','fully approved','confirmed']" string="Confirm" groups="learning_management.group_lms_user"/>
                     <button name="reject_button" type="object" invisible="state in ['rejected','fully approved']" string="Reject" groups="learning_management.group_lms_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,confirmed,first approved, fully approved"/>
                 </header>
@@ -37,17 +37,17 @@
                     <widget name="web_ribbon" title="Rejected" bg_color="bg-danger" invisible="state in ['pending','confirmed','first approved','fully approved']"/>
                     <group>
                         <group>
-                            <field name="name"/>
-                            <field name="enrollment_id" options="{'no_create':True}"/>
+                            <field name="name" readonly="state == 'fully approved'"/>
+                            <field name="enrollment_id" options="{'no_create':True}" readonly="state == 'fully approved'"/>
                             <field name="student_id"/>
                             <field name="course_id"/>
                         </group>
                         <group>
-                            <field name="validity"/>
-                            <field name="due_date"/>
+                            <field name="validity" readonly="state == 'fully approved'"/>
+                            <field name="due_date" readonly="state == 'fully approved'"/>
                             <field name="currency_id" invisible="1"/>
-                            <field name="discount_amount"/>
-                            <field name="company_id"/>
+                            <field name="discount_amount" readonly="state == 'fully approved'"/>
+                            <field name="company_id" readonly="state == 'fully approved'"/>
                         </group>
                     </group>
                 </sheet>
