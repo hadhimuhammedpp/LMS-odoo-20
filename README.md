@@ -1,3 +1,5 @@
+![Learning Management System - Odoo 20](social-preview.png)
+
 # Learning Management System (LMS) – Odoo 20
 
 A custom Learning Management System developed using the Odoo 20 framework. This project demonstrates Odoo module development, business workflow customization, ORM operations, reporting, and ERP integration.
