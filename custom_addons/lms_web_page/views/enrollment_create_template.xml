@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="enrollment_create_template" name="create Enrollment">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container mt-5 mb-5">
+                        <h2>Create Enrollment</h2>
+                        <form action="/lms/enrollment/submit" method="post" class="mt-4">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="mb-3">
+                                <label>Student</label>
+                                <select name="refference_id" class="form-control w-50" required="required">
+                                    <option value="">
+                                        Select Student
+                                    </option>
+                                    <t t-foreach="students" t-as="student">
+                                        <option t-att-value="student.id">
+                                            <t t-out="student.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>Course</label>
+                                <select name="course_id" class="form-control w-50" required="required">
+                                    <option value="">
+                                        Select Course
+                                    </option>
+                                    <t t-foreach="courses" t-as="course">
+                                        <option t-att-value="course.id">
+                                            <t t-out="course.display_name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>Enrollment Date</label>
+                                <input type="date" name="date" class="form-control w-50" required="required"/>
+                            </div>
+                            <button type="submit" class="btn btn-outline-primary">
+                                Create Enrollment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="scholarship_report_details">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Scholarship Report</h2>
+                    <t t-if="unique_students">
+                        <h6>Student:
+                            <span t-out="unique_students"/>
+                        </h6>
+                    </t>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL.No</th>
+                                <th>Enrollments</th>
+                                <th t-if="not unique_students">Student</th>
+                                <th>Amount Applied</th>
+                                <th>Amount To Pay</th>
+                                <th>State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_lines" t-as="line">
+                                <tr>
+                                    <td>
+                                        <span t-out="line['sl_no']"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['scholarship'].enrollment_id"/>
+                                    </td>
+                                    <td t-if="not unique_students">
+                                        <span t-field="line['scholarship'].student_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['scholarship'].discount_amount"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="line['amount_to_pay']"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['scholarship'].state"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

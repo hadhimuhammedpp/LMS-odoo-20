@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="lms_report_details">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>LMS Report</h2>
+                    <h5>Date:
+                        <span t-out="report_period"/>
+                    </h5>
+                    <t t-if="common_state">
+                        <h6>State:
+                            <span t-out="common_state"/>
+                        </h6>
+                    </t>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL.No</th>
+                                <th>Name</th>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Amount</th>
+                                <th>Scholarship Applied</th>
+                                <th t-if="not common_state">State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="report_lines" t-as="line">
+                                <tr>
+                                    <td>
+                                        <span t-out="line['sl_no']"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['enrollment'].name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['enrollment'].refference_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line['enrollment'].course_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="line['amount']"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="'Yes' if line['scholarship_applied'] else 'No'"/>
+                                    </td>
+                                    <td t-if="not common_state">
+                                        <span t-field="line['enrollment'].state"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <h3>Terms and Conditions</h3>
+                    <t t-if="docs">
+                        <div t-field="docs[-1].terms_and_conditions"/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

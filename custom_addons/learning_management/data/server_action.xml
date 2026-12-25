@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_create_user" model="ir.actions.server">
+        <field name="name">Create portal user</field>
+        <field name="model_id" ref="learning_management.model_res_partner"/>
+        <field name="binding_model_id" ref="learning_management.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action=records.create_portal_users()</field>
+    </record>
+    <record id="automated_action_create_user" model="base.automation">
+        <field name="name">Create portal user on partner creation</field>
+        <field name="model_id" ref="learning_management.model_res_partner"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">[('is_student','=',True)]</field>
+        <field name="action_server_ids" eval="[(4, ref('action_create_user'))]"/>
+    </record>
+</odoo>

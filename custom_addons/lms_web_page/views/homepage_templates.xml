@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="lms_homepage" name="LMS Home Page">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container mt-5 mb-5">
+                        <h1 class="text-center">Learning Management System</h1>
+                        <p class="text-center lead">
+                            Manage Enrollments and Scholarships
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-md-6">
+                                <div class="card p-4">
+                                    <h3>Enrollments</h3>
+                                    <p>
+                                        Create and View student enrollments
+                                    </p>
+                                    <a href="/lms/enrollments" class="btn btn-primary">
+                                        View Enrollments
+                                    </a>
+                                    <a href="/lms/enrollment/create" class="btn btn-outline-success">
+                                        Create Enrollments
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card p-4">
+                                    <h3>Scholarships</h3>
+                                    <p>
+                                        Create and View scholarships
+                                    </p>
+                                    <a href="/lms/scholarships" class="btn btn-primary">
+                                        View Scholarships
+                                    </a>
+                                    <a href="/lms/scholarship/create"
+                                       class="btn btn-outline-success">
+                                        Create Scholarship
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+
+        <!-- Menu Item to link to our new page -->
+        <record id="lms_homepage_menu" model="website.menu">
+            <field name="name">Learning Management</field>
+            <field name="url">/lms</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">10</field>
+        </record>
+    </data>
+</odoo>

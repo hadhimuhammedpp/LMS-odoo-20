@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="scholarship_wizard_form_view" model="ir.ui.view">
+        <field name="name">scholarship_report_form_view</field>
+        <field name="model">scholarship.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="enrollment_ids" widget="many2many_tags"/>
+                    <field name="state"/>
+                </group>
+                <footer>
+                    <button name="print_scholarship_report" type="object" string="Print PDF" class="btn-primary"/>
+                    <button name="action_print_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="scholarship_report_wizard_form" model="ir.actions.act_window">
+        <field name="name">Scholarship Report</field>
+        <field name="res_model">scholarship.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="scholarship_wizard_form_view"/>
+    </record>
+</odoo>

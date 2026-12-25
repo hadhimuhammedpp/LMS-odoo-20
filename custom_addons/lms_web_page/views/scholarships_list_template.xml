@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="scholarship_list_template"
+                  name="Scholarship List">
+
+            <t t-call="website.layout">
+
+                <div id="wrap">
+                    <div class="container mt-5 mb-5">
+
+                        <h2>Student Scholarships</h2>
+
+                        <table class="table table-bordered mt-4">
+
+                            <thead>
+                                <tr>
+                                    <th>Scholarship</th>
+                                    <th>Enrollment</th>
+                                    <th>Discount Amount</th>
+                                    <th>State</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr t-foreach="scholarships"
+                                    t-as="scholarship">
+
+                                    <td>
+                                        <span t-field="scholarship.name"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="scholarship.enrollment_id"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="scholarship.discount_amount"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="scholarship.state"/>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </t>
+
+        </template>
+    </data>
+</odoo>

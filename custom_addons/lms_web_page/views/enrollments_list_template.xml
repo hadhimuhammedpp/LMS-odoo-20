@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="enrollment_list_template" name="Enrollment List">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container mt-5 mb-5">
+
+                        <h2>Student Enrollments</h2>
+
+                        <!-- Billing Result -->
+                        <t t-if="created_count or skipped_count">
+                            <div class="alert alert-success mt-3">
+                                <h5>Billing Completed!</h5>
+
+                                <p class="mb-1">
+                                    Invoices generated:
+                                    <strong>
+                                        <t t-out="created_count"/>
+                                    </strong>
+                                </p>
+
+                                <p class="mb-0">
+                                    Enrollments skipped:
+                                    <strong>
+                                        <t t-out="skipped_count"/>
+                                    </strong>
+                                </p>
+                            </div>
+                        </t>
+
+                        <!-- Enrollment Table -->
+                        <form action="/lms/enrollments/billing"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+
+                            <table class="table table-bordered mt-4">
+
+                                <thead>
+                                    <tr>
+                                        <th t-if="is_manager">
+                                            <input type="checkbox" id="select_all"/>
+                                            Select All
+                                        </th>
+                                        <th>Enrollment</th>
+                                        <th>Student</th>
+                                        <th>Course</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="enrollments"
+                                        t-as="enrollment">
+
+                                        <td t-if="is_manager">
+                                            <input type="checkbox"
+                                                   class="enrollment_checkbox"
+                                                   name="enrollment_ids"
+                                                   t-att-value="enrollment.id"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="enrollment.name"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="enrollment.refference_id"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="enrollment.course_id"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="enrollment.date"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="enrollment.state"/>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                            <!-- Manager-only Billing Button -->
+                            <button t-if="is_manager"
+                                    type="submit"
+                                    class="btn btn-primary">
+                                Run Billing Schedule
+                            </button>
+
+                        </form>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+
+                            var selectAll = document.getElementById('select_all');
+
+                            var checkboxes = document.querySelectorAll(
+                            '.enrollment_checkbox'
+                            );
+
+                            selectAll.addEventListener('change', function () {
+
+                            checkboxes.forEach(function (checkbox) {
+                            checkbox.checked = selectAll.checked;
+                            });
+
+                            });
+
+                            });
+                        </script>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="scholarship_create_template"
+                  name="Create Scholarship">
+
+            <t t-call="website.layout">
+
+                <div id="wrap">
+                    <div class="container mt-5 mb-5">
+
+                        <h2>Create Scholarship</h2>
+
+                        <form action="/lms/scholarship/submit"
+                              method="post"
+                              class="mt-4">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+
+                            <div class="mb-3">
+                                <label>Scholarship Name</label>
+
+                                <input type="text"
+                                       name="name"
+                                       class="form-control w-50"
+                                       required="required"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Enrollment</label>
+
+                                <select name="enrollment_id"
+                                        class="form-control w-50"
+                                        required="required">
+
+                                    <option value="">Select Enrollment</option>
+
+                                    <t t-foreach="enrollments" t-as="enrollment">
+                                        <option t-att-value="enrollment.id">
+                                            <t t-out="enrollment.name"/>
+                                            -
+                                            <t t-out="enrollment.student"/>
+                                        </option>
+                                    </t>
+
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Discount Amount</label>
+
+                                <input type="number"
+                                       name="discount_amount"
+                                       step="0.01"
+                                       min="0.01"
+                                       class="form-control w-50"
+                                       required="required"/>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Create Scholarship
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </t>
+
+        </template>
+
+    </data>
+</odoo>
