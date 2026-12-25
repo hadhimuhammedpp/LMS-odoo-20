@@ -1,4 +1,4 @@
-![Learning Management System - Odoo 20](social-preview.png)
+![Learning Management System - Odoo 20](Odoo_LMS_Banner_1280x640.png)
 
 # Learning Management System (LMS) – Odoo 20
 
